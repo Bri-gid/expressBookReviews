@@ -3,6 +3,7 @@ let books = require("./booksdb.js");
 let isValid = require("./auth_users.js").isValid;
 let users = require("./auth_users.js").users;
 const public_users = express.Router();
+const axios = require('axios');
 
 
 // Register a new user
@@ -97,4 +98,19 @@ public_users.get('/review/:isbn', function (req, res) {
     return res.status(200).json(book.reviews);
   });
 
+  
+  // Task 10: get the list of books using async-await with Axios
+  const getAllBooks = async () => {
+    const response = await axios.get('http://localhost:5000/');
+    return response.data;
+  };
+  
+  public_users.get('/async/books', async (req, res) => {
+    try {
+      const data = await getAllBooks();
+      return res.status(200).send(JSON.stringify(data, null, 4));
+    } catch (error) {
+      return res.status(500).json({ message: "Error fetching books", error: error.message });
+    }
+  });
 module.exports.general = public_users;
