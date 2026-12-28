@@ -28,10 +28,25 @@ public_users.get('/isbn/:isbn', function (req, res) {
   });
   
 // Get book details based on author
-public_users.get('/author/:author',function (req, res) {
-  //Write your code here
-  return res.status(300).json({message: "Yet to be implemented"});
-});
+public_users.get('/author/:author', function (req, res) {
+    const author = req.params.author.toLowerCase();
+    const matches = [];
+  
+    // Hint 1: get all the keys of the books object
+    const keys = Object.keys(books);
+  
+    // Hint 2: iterate and check for a matching author
+    keys.forEach((isbn) => {
+      if (books[isbn].author.toLowerCase() === author) {
+        matches.push({ isbn: isbn, ...books[isbn] });
+      }
+    });
+  
+    if (matches.length > 0) {
+      return res.status(200).json(matches);
+    }
+    return res.status(404).json({ message: "No books found for this author" });
+  });
 
 // Get all books based on title
 public_users.get('/title/:title',function (req, res) {
