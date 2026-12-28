@@ -113,4 +113,37 @@ public_users.get('/review/:isbn', function (req, res) {
       return res.status(500).json({ message: "Error fetching books", error: error.message });
     }
   });
+
+  const BASE_URL = 'http://localhost:5000';
+
+  // Shared helper: fetch with Axios and pass on the status of any error
+  const fetchAndSend = async (url, res) => {
+    try {
+      const response = await axios.get(url);
+      return res.status(200).json(response.data);
+    } catch (error) {
+      if (error.response) {
+        return res.status(error.response.status).json(error.response.data);
+      }
+      return res.status(500).json({ message: "Error fetching book details", error: error.message });
+    }
+  };
+  
+  // Task 11: get book details by ISBN using async-await with Axios
+  public_users.get('/async/isbn/:isbn', async (req, res) => {
+    const isbn = encodeURIComponent(req.params.isbn);
+    await fetchAndSend(`${BASE_URL}/isbn/${isbn}`, res);
+  });
+  
+  // Task 12: get book details by author using async-await with Axios
+  public_users.get('/async/author/:author', async (req, res) => {
+    const author = encodeURIComponent(req.params.author);
+    await fetchAndSend(`${BASE_URL}/author/${author}`, res);
+  });
+  
+  // Task 13: get book details by title using async-await with Axios
+  public_users.get('/async/title/:title', async (req, res) => {
+    const title = encodeURIComponent(req.params.title);
+    await fetchAndSend(`${BASE_URL}/title/${title}`, res);
+  });
 module.exports.general = public_users;
